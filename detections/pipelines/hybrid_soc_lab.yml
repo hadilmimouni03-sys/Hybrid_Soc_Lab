@@ -1,0 +1,41 @@
+# Processing pipeline for this lab's Splunk.
+# The rules use generic field names (src_ip, dest_ip, dest_port, user,
+# file_path...). Those names are produced on the Splunk side by the
+# FIELDALIAS entries in configs/SIEM/splunk/props.conf, so this pipeline only
+# has to say WHERE each kind of log lives (index / source).
+name: Hybrid SOC Lab - index and source mapping
+priority: 20
+transformations:
+  - id: wazuh_linux_index
+    type: add_condition
+    conditions:
+      index: hids_wazuh
+    rule_conditions:
+      - type: logsource
+        product: linux
+
+  - id: zeek_index
+    type: add_condition
+    conditions:
+      index: nids_zeek
+    rule_conditions:
+      - type: logsource
+        product: zeek
+
+  - id: zeek_http_source
+    type: add_condition
+    conditions:
+      source: '*http.log'
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: http
+
+  - id: zeek_conn_source
+    type: add_condition
+    conditions:
+      source: '*conn.log'
+    rule_conditions:
+      - type: logsource
+        product: zeek
+        service: conn

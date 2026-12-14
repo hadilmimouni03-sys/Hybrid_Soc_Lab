@@ -1,0 +1,23 @@
+title: Reconnaissance then credential access from one source
+name: recon_then_bruteforce
+id: adf7c0fb-c7c6-448c-a791-c8488b485ee8
+status: experimental
+description: >
+  The same source IP performs a web/recon activity (404 burst) and then an
+  SSH brute force within fifteen minutes - a reconnaissance-to-access chain.
+author: Mimouni Hadil
+date: 2026-12-09
+correlation:
+  type: temporal_ordered
+  rules:
+    - web_content_discovery
+    - ssh_brute_force
+  group-by:
+    - src_ip
+  timespan: 15m
+level: critical
+tags:
+  - attack.reconnaissance
+  - attack.t1595
+  - attack.credential-access
+  - attack.t1110

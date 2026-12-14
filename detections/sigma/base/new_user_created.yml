@@ -1,0 +1,21 @@
+title: New local user account created
+name: new_user_created
+id: da0aa431-2460-49c0-a258-3027c6f43d27
+status: experimental
+description: A new local user account was added on a Linux host.
+author: Mimouni Hadil
+date: 2026-12-09
+modified: 2026-12-13
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    - 'new user'
+  condition: selection
+falsepositives:
+  - Planned account creation
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001

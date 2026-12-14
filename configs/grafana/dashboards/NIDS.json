@@ -1,0 +1,958 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "ad22xx9",
+    "namespace": "default",
+    "uid": "cc06bf41-56b5-4b6b-967f-f59f25358811",
+    "resourceVersion": "1796792051592005",
+    "generation": 2,
+    "creationTimestamp": "2026-12-09T04:37:22Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "319542623268864"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:dg6plkiedw3r4b",
+      "grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
+      "grafana.app/updatedBy": "user:dg6plkiedw3r4b",
+      "grafana.app/updatedTimestamp": "2026-12-09T04:54:11Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Suricata alerts by severity",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg6pmu5p7mbr4a"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "ts",
+                            "text": "",
+                            "type": "timestamp_epoch_s"
+                          },
+                          {
+                            "selector": "1",
+                            "text": "",
+                            "type": "number"
+                          },
+                          {
+                            "selector": "2",
+                            "text": "",
+                            "type": "number"
+                          },
+                          {
+                            "selector": "3",
+                            "text": "",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://172.16.0.4:8089/services/search/jobs    ",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=nids_suricata event_type=alert | timechart span=10m count by alert.severity | eval ts=_time"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "headers": [
+                            {
+                              "key": "header-key",
+                              "value": "header-value"
+                            }
+                          ],
+                          "method": "POST",
+                          "params": [
+                            {
+                              "key": "key",
+                              "value": "value"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 0,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Top 10  signatures",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg6pmu5p7mbr4a"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "alert.signature",
+                            "text": "",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "count",
+                            "text": "",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://172.16.0.4:8089/services/search/jobs    ",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=nids_suricata event_type=alert | stats count by alert.signature | sort -count | head 10"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "headers": [
+                            {
+                              "key": "header-key",
+                              "value": "header-value"
+                            }
+                          ],
+                          "method": "POST",
+                          "params": [
+                            {
+                              "key": "key",
+                              "value": "value"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "barchart",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "barRadius": 0,
+                "barWidth": 0.97,
+                "fullHighlight": false,
+                "groupWidth": 0.7,
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "orientation": "auto",
+                "showValue": "auto",
+                "stacking": "none",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                },
+                "xTickLabelRotation": 0,
+                "xTickLabelSpacing": 0
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "fillOpacity": 80,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "lineWidth": 1,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "Custom LAB rules",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg6pmu5p7mbr4a"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "signature",
+                            "text": "",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "count",
+                            "text": "",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://172.16.0.4:8089/services/search/jobs    ",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=nids_suricata event_type=alert alert.signature=\"LAB*\" | stats count by alert.signature | rename \"alert.signature\" AS signature"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "headers": [
+                            {
+                              "key": "header-key",
+                              "value": "header-value"
+                            }
+                          ],
+                          "method": "POST",
+                          "params": [
+                            {
+                              "key": "key",
+                              "value": "value"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": false,
+                    "displayName": "alert.signature"
+                  }
+                ],
+                "zebraStriping": false
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Port scanners ",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg6pmu5p7mbr4a"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "src",
+                            "text": "",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "ports",
+                            "text": "",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://172.16.0.4:8089/services/search/jobs    ",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=nids_zeek source=\"*conn.log\" | stats dc(id.resp_p) AS ports by id.orig_h | where ports>20 | sort -ports | rename \"id.orig_h\" AS src"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "headers": [
+                            {
+                              "key": "header-key",
+                              "value": "header-value"
+                            }
+                          ],
+                          "method": "POST",
+                          "params": [
+                            {
+                              "key": "key",
+                              "value": "value"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": false,
+                    "displayName": "alert.signature"
+                  }
+                ],
+                "zebraStriping": false
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "HTTP User-Agents",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "bg6pmu5p7mbr4a"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "user_agent",
+                            "text": "",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "count",
+                            "text": "",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://172.16.0.4:8089/services/search/jobs    ",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=nids_zeek source=\"*http.log\" | stats count by user_agent | sort -count | head 8"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "headers": [
+                            {
+                              "key": "header-key",
+                              "value": "header-value"
+                            }
+                          ],
+                          "method": "POST",
+                          "params": [
+                            {
+                              "key": "key",
+                              "value": "value"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "piechart",
+            "version": "13.3.2",
+            "spec": {
+              "options": {
+                "legend": {
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "pieType": "pie",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": true
+                },
+                "sort": "desc",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "palette-classic",
+                    "fixedColor": "#73BF69"
+                  },
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "__systemRef": "hideSeriesFrom",
+                    "matcher": {
+                      "id": "byNames",
+                      "options": {
+                        "mode": "exclude",
+                        "names": [
+                          "count"
+                        ],
+                        "prefix": "All except:",
+                        "readOnly": true
+                      }
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.hideFrom",
+                        "value": {
+                          "legend": false,
+                          "tooltip": true,
+                          "viz": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "AutoGridLayout",
+      "spec": {
+        "maxColumnCount": 3,
+        "columnWidthMode": "standard",
+        "rowHeightMode": "standard",
+        "items": [
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-3"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-4"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-5"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-1h",
+      "to": "now",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "NIDS",
+    "variables": [],
+    "preferences": {
+      "layout": {
+        "kind": "AutoGridLayout",
+        "spec": {
+          "maxColumnCount": 3,
+          "columnWidthMode": "standard",
+          "rowHeightMode": "standard",
+          "items": []
+        }
+      }
+    }
+  }
+}

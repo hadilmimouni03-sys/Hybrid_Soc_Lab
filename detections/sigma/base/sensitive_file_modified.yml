@@ -1,0 +1,29 @@
+title: Account or sudoers file modified
+name: sensitive_file_modified
+id: 2405d331-7624-489f-b287-d2cc400c51bc
+status: experimental
+description: >
+  A change to /etc/passwd, /etc/shadow or /etc/sudoers (Wazuh FIM). Editing
+  these files directly is account manipulation; adding a sudoers entry is a
+  privilege-escalation path.
+falsepositives:
+  - Legitimate passwd/useradd/visudo by an administrator (shadow changes on every password change)
+author: Mimouni Hadil
+date: 2026-12-09
+modified: 2026-12-13
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    file_path:
+      - '/etc/passwd'
+      - '/etc/shadow'
+      - '/etc/sudoers'
+  condition: selection
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098
+  - attack.privilege-escalation
+  - attack.t1548.003

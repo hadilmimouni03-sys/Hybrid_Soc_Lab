@@ -1,0 +1,2 @@
+```SSH authorized_keys modified | base | generated from Sigma, do not edit```
+index="hids_wazuh" file_path="*authorized_keys*"

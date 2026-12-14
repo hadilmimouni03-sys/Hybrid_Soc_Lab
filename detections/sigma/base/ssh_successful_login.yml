@@ -1,0 +1,18 @@
+title: SSH successful authentication
+name: ssh_successful_login
+id: b708bfae-0c3d-4732-b141-15a54e82899d
+status: experimental
+description: A successful SSH password authentication on a Linux host.
+author: Mimouni Hadil
+date: 2026-12-09
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    - 'Accepted password'
+  condition: selection
+level: informational
+tags:
+  - attack.initial-access
+  - attack.t1078

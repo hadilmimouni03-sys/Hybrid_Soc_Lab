@@ -1,0 +1,19 @@
+title: Web server 404 response
+name: web_404_response
+id: 5b3d36a9-6392-4312-9075-f15fb46d8fa6
+status: experimental
+description: The web server returned a 404 Not Found, as seen in Zeek http.log.
+author: Mimouni Hadil
+date: 2026-12-09
+modified: 2026-12-13
+logsource:
+  product: zeek
+  service: http
+detection:
+  selection:
+    status_code: 404
+  condition: selection
+level: informational
+tags:
+  - attack.reconnaissance
+  - attack.t1595

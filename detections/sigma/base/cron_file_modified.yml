@@ -1,0 +1,22 @@
+title: User crontab created or modified
+name: cron_file_modified
+id: 5b2ea035-0d6b-494d-9be9-f477447cab16
+status: experimental
+description: >
+  A file under /var/spool/cron changed (Wazuh FIM, real-time). Writing a
+  crontab is a simple way to keep code running after a reboot.
+author: Mimouni Hadil
+date: 2026-12-13
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    file_path|startswith: '/var/spool/cron/'
+  condition: selection
+falsepositives:
+  - Users editing their own crontab with crontab -e
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.003

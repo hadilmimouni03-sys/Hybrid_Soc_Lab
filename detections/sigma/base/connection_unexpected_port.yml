@@ -1,0 +1,38 @@
+title: Accepted connection to unexpected service port
+name: connection_unexpected_port
+id: 59053016-487d-4298-ae83-38e2c83b0dce
+status: experimental
+description: >
+  An established connection to the monitored host on a port outside the
+  approved set (22, 80), suggesting a new or unauthorised listener.
+author: Mimouni Hadil
+date: 2026-12-09
+modified: 2026-12-13
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection:
+    dest_ip: '192.168.10.20'
+    # Zeek conn_state codes where the handshake completed
+    conn_state:
+      - 'SF'
+      - 'S1'
+      - 'S2'
+      - 'S3'
+      - 'RSTO'
+      - 'RSTR'
+  # the client actually sent data: drops SYN-scan probes against open ports
+  with_payload:
+    orig_bytes|gt: 0
+  filter_known:
+    dest_port:
+      - 22
+      - 80
+  condition: selection and with_payload and not filter_known
+falsepositives:
+  - A new service started on the target on purpose
+level: high
+tags:
+  - attack.command-and-control
+  - attack.t1571

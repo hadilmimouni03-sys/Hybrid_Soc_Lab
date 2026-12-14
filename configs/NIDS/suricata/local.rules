@@ -1,0 +1,55 @@
+# Rule 1: Nmap NULL scan = TCP packets with no flags at all
+alert tcp any any -> $HOME_NET any ( \
+    msg:"LAB SCAN Nmap NULL scan (TCP packet with no flags)"; \
+    flow:stateless; \
+    flags:0; \
+    threshold:type both, track by_src, count 10, seconds 10; \
+    classtype:attempted-recon; \
+    sid:1000001; \
+    rev:1; \
+)
+
+# Rule 2: SQL injection = the URL contains "union" then "select"
+alert http any any -> $HOME_NET any ( \
+    msg:"LAB WEB SQL injection attempt (UNION SELECT) in URI"; \
+    flow:established,to_server; \
+    http.uri; \
+    content:"union"; nocase; \
+    content:"select"; nocase; distance:0; \
+    classtype:web-application-attack; \
+    sid:1000002; \
+    rev:1; \
+)
+
+# Rule 3: attack tool User-Agent = sqlmap or Nikto
+alert http any any -> $HOME_NET any ( \
+    msg:"LAB WEB Attack tool User-Agent (sqlmap or Nikto)"; \
+    flow:established,to_server; \
+    http.user_agent; \
+    pcre:"/(sqlmap|nikto)/i"; \
+    classtype:web-application-attack; \
+    sid:1000003; \
+    rev:1; \
+)
+
+# Rule 4: the web server's answer contains /etc/passwd = successful file read
+alert http $HOME_NET any -> any any ( \
+    msg:"LAB WEB /etc/passwd content returned by web server (successful file read)"; \
+    flow:established,to_client; \
+    http.response_body; \
+    content:"root:x:0:0:"; \
+    classtype:successful-recon-limited; \
+    sid:1000004; \
+    rev:1; \
+)
+
+# Rule 5: XSS = a <script> tag in the URL
+alert http any any -> $HOME_NET any ( \
+    msg:"LAB WEB XSS attempt (script tag) in URI"; \
+    flow:established,to_server; \
+    http.uri; \
+    content:"<script"; nocase; \
+    classtype:web-application-attack; \
+    sid:1000005; \
+    rev:1; \
+)

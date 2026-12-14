@@ -1,0 +1,7 @@
+```SSH brute force - many failures from one source | correlation | generated from Sigma, do not edit```
+index="hids_wazuh" "Failed password"
+
+| bin _time span=1m
+| stats count as event_count by _time src_ip
+
+| search event_count >= 5

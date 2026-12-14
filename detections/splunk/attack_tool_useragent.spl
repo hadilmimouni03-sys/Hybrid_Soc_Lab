@@ -1,0 +1,2 @@
+```Known attack tool in HTTP User-Agent | base | generated from Sigma, do not edit```
+source="*http.log" index="nids_zeek" (user_agent IN ("*sqlmap*", "*nikto*", "*nmap*", "*dirb*", "*gobuster*"))

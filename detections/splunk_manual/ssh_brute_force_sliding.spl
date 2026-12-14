@@ -1,0 +1,8 @@
+```SSH brute force, sliding 60 s window | hand-written, replaces the bucketed SPL that pySigma generates```
+```5 failures split across two one-minute buckets (3 + 2) are missed by "bin _time span=1m"; streamstats counts over the last 60 s at every event instead```
+index="hids_wazuh" "Failed password"
+| sort 0 _time
+| streamstats time_window=60s count AS fails_60s by src_ip
+| where fails_60s >= 5
+| stats min(_time) AS first_hit, max(fails_60s) AS max_fails_60s by src_ip
+| convert ctime(first_hit)

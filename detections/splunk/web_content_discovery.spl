@@ -1,0 +1,7 @@
+```Web content discovery - burst of 404s | correlation | generated from Sigma, do not edit```
+source="*http.log" index="nids_zeek" status_code=404
+
+| bin _time span=1m
+| stats count as event_count by _time src_ip
+
+| search event_count >= 30

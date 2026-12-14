@@ -1,0 +1,2 @@
+```Accepted connection to unexpected service port | base | generated from Sigma, do not edit```
+source="*conn.log" index="nids_zeek" dest_ip="192.168.10.20" (conn_state IN ("SF", "S1", "S2", "S3", "RSTO", "RSTR")) orig_bytes>0 NOT (dest_port IN (22, 80))

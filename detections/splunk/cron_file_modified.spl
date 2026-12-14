@@ -1,0 +1,2 @@
+```User crontab created or modified | base | generated from Sigma, do not edit```
+index="hids_wazuh" file_path="/var/spool/cron/*"

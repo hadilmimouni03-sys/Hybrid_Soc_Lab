@@ -1,0 +1,2 @@
+```SSH failed authentication | base | generated from Sigma, do not edit```
+index="hids_wazuh" "Failed password"

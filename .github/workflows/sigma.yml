@@ -1,0 +1,45 @@
+name: Sigma rules
+
+on:
+  push:
+    paths:
+      - 'detections/**'
+      - 'scripts/build_spl.py'
+      - '.github/workflows/sigma.yml'
+  pull_request:
+    paths:
+      - 'detections/**'
+      - 'scripts/build_spl.py'
+
+jobs:
+  check-and-convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install sigma-cli and the Splunk backend
+        run: |
+          pip install sigma-cli
+          sigma plugin install splunk
+
+      - name: Validate rules (syntax, ATT&CK tags, duplicate IDs)
+        run: sigma check detections/sigma/
+
+      - name: Regenerate the SPL
+        run: python scripts/build_spl.py
+
+      - name: Fail if the committed SPL is out of date
+        run: |
+          if ! git diff --exit-code -- detections/splunk/; then
+            echo "::error::detections/splunk/ does not match the Sigma rules. Run 'python scripts/build_spl.py' and commit the result."
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain -- detections/splunk/)" ]; then
+            git status --porcelain -- detections/splunk/
+            echo "::error::New SPL files were generated but not committed."
+            exit 1
+          fi

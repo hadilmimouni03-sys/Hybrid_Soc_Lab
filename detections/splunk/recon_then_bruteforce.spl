@@ -1,0 +1,21 @@
+```Reconnaissance then credential access from one source | correlation | generated from Sigma, do not edit```
+| multisearch
+[ search source="*http.log" index="nids_zeek" status_code=404
+
+| bin _time span=1m
+| stats count as event_count by _time src_ip
+
+| search event_count >= 30 | eval event_type="web_content_discovery" ]
+[ search index="hids_wazuh" "Failed password"
+
+| bin _time span=1m
+| stats count as event_count by _time src_ip
+
+| search event_count >= 5 | eval event_type="ssh_brute_force" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=15m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="web_content_discovery",_sigma_event_time,null()))) as first_web_content_discovery min(eval(if(event_type="ssh_brute_force",_sigma_event_time,null()))) as first_ssh_brute_force by _time src_ip
+
+| search event_type_count >= 2
+| where first_web_content_discovery < first_ssh_brute_force

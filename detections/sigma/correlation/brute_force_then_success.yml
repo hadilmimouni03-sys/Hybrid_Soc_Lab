@@ -1,0 +1,23 @@
+title: Successful SSH login right after a brute force
+name: brute_force_then_success
+id: 94369e7a-f573-4600-99fa-f03b854974c1
+status: experimental
+description: >
+  A successful SSH login from a source that triggered the brute-force
+  correlation within the last ten minutes - the account was likely
+  compromised. Highest confidence: it needs both conditions, same source.
+author: Mimouni Hadil
+date: 2026-12-09
+correlation:
+  type: temporal_ordered
+  rules:
+    - ssh_brute_force
+    - ssh_successful_login
+  group-by:
+    - src_ip
+  timespan: 10m
+level: critical
+tags:
+  - attack.credential-access
+  - attack.t1110
+  - attack.t1078

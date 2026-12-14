@@ -1,0 +1,50 @@
+<!-- LAB rules -->
+<group name="local,lab,">
+
+  <!-- T1110: 5 failed SSH passwords in 60 s from the same IP -->
+  <rule id="100100" level="12" frequency="5" timeframe="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>LAB: SSH brute force - 5 failed passwords in 60 s from $(srcip)</description>
+    <mitre><id>T1110</id></mitre>
+    <group>authentication_failures,</group>
+  </rule>
+
+  <!-- T1190: attack tool User-Agent in the Apache access log -->
+  <rule id="100101" level="10">
+    <if_group>web</if_group>
+    <match>sqlmap|Nikto|nikto</match>
+    <description>LAB: attack tool User-Agent in Apache access log from $(srcip)</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+
+  <!-- T1098 / T1548.003: account or sudoers file modified -->
+  <rule id="100102" level="12">
+    <if_sid>550</if_sid>
+    <match>/etc/passwd|/etc/shadow|/etc/sudoers</match>
+    <description>LAB: sensitive account file modified</description>
+    <mitre>
+          <id>T1098</id>
+          <id>T1548.003</id>
+    </mitre>
+  </rule>
+
+  <!-- T1098.004: SSH authorized_keys added or modified -->
+  <rule id="100103" level="12">
+    <if_sid>550,554</if_sid>
+    <match>authorized_keys</match>
+    <description>LAB: SSH authorized_keys modified - possible persistence backdoor</description>
+    <mitre><id>T1098.004</id></mitre>
+  </rule>
+  <!-- T1078 + T1110: successful SSH login from an IP that just brute forced = account compromised -->
+  <rule id="100104" level="14" timeframe="600">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <description>LAB: SSH login SUCCEEDED from $(srcip) after a brute force - account likely compromised</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+</group>

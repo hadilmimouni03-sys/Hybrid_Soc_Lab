@@ -1,0 +1,2 @@
+```Web server 404 response | base | generated from Sigma, do not edit```
+source="*http.log" index="nids_zeek" status_code=404

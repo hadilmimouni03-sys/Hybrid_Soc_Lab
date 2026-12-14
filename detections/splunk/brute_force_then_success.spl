@@ -1,0 +1,16 @@
+```Successful SSH login right after a brute force | correlation | generated from Sigma, do not edit```
+| multisearch
+[ search index="hids_wazuh" "Failed password"
+
+| bin _time span=1m
+| stats count as event_count by _time src_ip
+
+| search event_count >= 5 | eval event_type="ssh_brute_force" ]
+[ search index="hids_wazuh" "Accepted password" | eval event_type="ssh_successful_login" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=10m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="ssh_brute_force",_sigma_event_time,null()))) as first_ssh_brute_force min(eval(if(event_type="ssh_successful_login",_sigma_event_time,null()))) as first_ssh_successful_login by _time src_ip
+
+| search event_type_count >= 2
+| where first_ssh_brute_force < first_ssh_successful_login

@@ -1,0 +1,31 @@
+title: Known attack tool in HTTP User-Agent
+name: attack_tool_useragent
+id: deab1b5a-fe63-401a-b7a5-eb0dc19e8a8c
+status: experimental
+description: >
+  The HTTP User-Agent (Zeek http.log) names a known scanner or exploitation
+  tool. Trivially evaded by changing the User-Agent; web_content_discovery
+  covers the case where the tool hides it.
+falsepositives:
+  - Authorised vulnerability scans
+author: Mimouni Hadil
+date: 2026-12-09
+modified: 2026-12-13
+logsource:
+  product: zeek
+  service: http
+detection:
+  selection:
+    user_agent|contains:
+      - 'sqlmap'
+      - 'nikto'
+      - 'nmap'
+      - 'dirb'
+      - 'gobuster'
+  condition: selection
+level: high
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - attack.reconnaissance
+  - attack.t1595.002

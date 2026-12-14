@@ -1,0 +1,21 @@
+title: SSH authorized_keys modified
+name: authorized_keys_modified
+id: 82568a2a-b911-4755-8a17-09d8544eb687
+status: experimental
+description: A change to an authorized_keys file, a common SSH persistence technique.
+author: Mimouni Hadil
+date: 2026-12-09
+modified: 2026-12-13
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    file_path|contains: 'authorized_keys'
+  condition: selection
+falsepositives:
+  - An administrator deploying their own key
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098.004

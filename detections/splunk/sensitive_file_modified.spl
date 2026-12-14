@@ -1,0 +1,2 @@
+```Account or sudoers file modified | base | generated from Sigma, do not edit```
+index="hids_wazuh" (file_path IN ("/etc/passwd", "/etc/shadow", "/etc/sudoers"))

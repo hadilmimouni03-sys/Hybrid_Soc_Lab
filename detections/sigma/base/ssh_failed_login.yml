@@ -1,0 +1,21 @@
+title: SSH failed authentication
+name: ssh_failed_login
+id: 0541ef61-6829-46d3-95fc-145e33e359e0
+status: experimental
+description: A single failed SSH password authentication on a Linux host.
+author: Mimouni Hadil
+date: 2026-12-09
+modified: 2026-12-13
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    - 'Failed password'
+  condition: selection
+falsepositives:
+  - Users mistyping their password
+level: informational
+tags:
+  - attack.credential-access
+  - attack.t1110
